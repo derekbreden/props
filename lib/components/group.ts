@@ -334,6 +334,12 @@ export interface AutorouterConfig {
   serverCacheEnabled?: boolean
   cache?: PcbRouteCache
   traceClearance?: Distance
+  /**
+   * "through-hole" forbids blind/buried vias: the router routes on all copper layers but only
+   * births a via where the full board column is clear and emits it top<->bottom (JLCPCB standard
+   * assembly drills through-holes only). Default ("any"): blind/buried vias allowed.
+   */
+  viaMode?: "through-hole" | "any"
   availableJumperTypes?: Array<"1206x4" | "0603">
   groupMode?:
     | "sequential_trace"
@@ -403,6 +409,12 @@ export const autorouterConfig = z.object({
   serverCacheEnabled: z.boolean().optional(),
   cache: z.custom<PcbRouteCache>((v) => true).optional(),
   traceClearance: length.optional(),
+  /**
+   * "through-hole": forbids blind/buried vias — the router routes on all copper layers but only
+   * births a via where the full board column is clear and emits it top<->bottom (JLCPCB standard
+   * assembly drills through-holes only). Default: blind/buried allowed.
+   */
+  viaMode: z.enum(["through-hole", "any"]).optional(),
   availableJumperTypes: z.array(z.enum(["1206x4", "0603"])).optional(),
   groupMode: z
     .enum(["sequential_trace", "subcircuit", "sequential-trace"])
