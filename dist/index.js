@@ -17238,6 +17238,9 @@ var baseTraceProps = z64.object({
   pcbPaths: z64.array(pcbPath).optional(),
   routingPhaseIndex: z64.number().nullable().optional(),
   pcbStraightLine: z64.boolean().optional().describe("Draw a straight pcb trace between the connected points"),
+  pcbFan: z64.enum(["columnToColumn", "rowToColumn", "columnToRow", "rowToRow"]).optional().describe(
+    "Route a fixed straight \u2192 45\xB0 \u2192 straight fan between the connected pads; the value is <sourceLine>To<targetLine> (a COLUMN of pads escapes perpendicular in x, a ROW in y)"
+  ),
   schDisplayLabel: z64.string().optional(),
   schStroke: z64.string().optional(),
   highlightColor: z64.string().optional(),
