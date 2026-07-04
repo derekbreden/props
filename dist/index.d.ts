@@ -103687,7 +103687,7 @@ declare const traceProps: z.ZodUnion<[z.ZodObject<{
     }>, z.ZodString]>, "many">, "many">>;
     routingPhaseIndex: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     pcbStraightLine: z.ZodOptional<z.ZodBoolean>;
-    pcbFan: z.ZodOptional<z.ZodEnum<["columnToColumn", "rowToColumn", "columnToRow", "rowToRow"]>>;
+    pcbComb: z.ZodOptional<z.ZodEnum<["columnToColumn", "rowToColumn", "columnToRow", "rowToRow"]>>;
     schDisplayLabel: z.ZodOptional<z.ZodString>;
     schStroke: z.ZodOptional<z.ZodString>;
     highlightColor: z.ZodOptional<z.ZodString>;
@@ -103739,7 +103739,7 @@ declare const traceProps: z.ZodUnion<[z.ZodObject<{
         toLayer?: "top" | "bottom" | "inner1" | "inner2" | "inner3" | "inner4" | "inner5" | "inner6" | undefined;
     })[][] | undefined;
     pcbStraightLine?: boolean | undefined;
-    pcbFan?: "columnToColumn" | "rowToColumn" | "columnToRow" | "rowToRow" | undefined;
+    pcbComb?: "columnToColumn" | "rowToColumn" | "columnToRow" | "rowToRow" | undefined;
     schDisplayLabel?: string | undefined;
     schStroke?: string | undefined;
 }, {
@@ -103792,7 +103792,7 @@ declare const traceProps: z.ZodUnion<[z.ZodObject<{
         } | undefined;
     })[][] | undefined;
     pcbStraightLine?: boolean | undefined;
-    pcbFan?: "columnToColumn" | "rowToColumn" | "columnToRow" | "rowToRow" | undefined;
+    pcbComb?: "columnToColumn" | "rowToColumn" | "columnToRow" | "rowToRow" | undefined;
     schDisplayLabel?: string | undefined;
     schStroke?: string | undefined;
 }>, z.ZodObject<{
@@ -103955,7 +103955,7 @@ declare const traceProps: z.ZodUnion<[z.ZodObject<{
     }>, z.ZodString]>, "many">, "many">>;
     routingPhaseIndex: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     pcbStraightLine: z.ZodOptional<z.ZodBoolean>;
-    pcbFan: z.ZodOptional<z.ZodEnum<["columnToColumn", "rowToColumn", "columnToRow", "rowToRow"]>>;
+    pcbComb: z.ZodOptional<z.ZodEnum<["columnToColumn", "rowToColumn", "columnToRow", "rowToRow"]>>;
     schDisplayLabel: z.ZodOptional<z.ZodString>;
     schStroke: z.ZodOptional<z.ZodString>;
     highlightColor: z.ZodOptional<z.ZodString>;
@@ -104015,7 +104015,7 @@ declare const traceProps: z.ZodUnion<[z.ZodObject<{
         toLayer?: "top" | "bottom" | "inner1" | "inner2" | "inner3" | "inner4" | "inner5" | "inner6" | undefined;
     })[][] | undefined;
     pcbStraightLine?: boolean | undefined;
-    pcbFan?: "columnToColumn" | "rowToColumn" | "columnToRow" | "rowToRow" | undefined;
+    pcbComb?: "columnToColumn" | "rowToColumn" | "columnToRow" | "rowToRow" | undefined;
     schDisplayLabel?: string | undefined;
     schStroke?: string | undefined;
 }, {
@@ -104071,7 +104071,7 @@ declare const traceProps: z.ZodUnion<[z.ZodObject<{
         } | undefined;
     })[][] | undefined;
     pcbStraightLine?: boolean | undefined;
-    pcbFan?: "columnToColumn" | "rowToColumn" | "columnToRow" | "rowToRow" | undefined;
+    pcbComb?: "columnToColumn" | "rowToColumn" | "columnToRow" | "rowToRow" | undefined;
     schDisplayLabel?: string | undefined;
     schStroke?: string | undefined;
 }>, z.ZodObject<{
@@ -104234,7 +104234,7 @@ declare const traceProps: z.ZodUnion<[z.ZodObject<{
     }>, z.ZodString]>, "many">, "many">>;
     routingPhaseIndex: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     pcbStraightLine: z.ZodOptional<z.ZodBoolean>;
-    pcbFan: z.ZodOptional<z.ZodEnum<["columnToColumn", "rowToColumn", "columnToRow", "rowToRow"]>>;
+    pcbComb: z.ZodOptional<z.ZodEnum<["columnToColumn", "rowToColumn", "columnToRow", "rowToRow"]>>;
     schDisplayLabel: z.ZodOptional<z.ZodString>;
     schStroke: z.ZodOptional<z.ZodString>;
     highlightColor: z.ZodOptional<z.ZodString>;
@@ -104294,7 +104294,7 @@ declare const traceProps: z.ZodUnion<[z.ZodObject<{
         toLayer?: "top" | "bottom" | "inner1" | "inner2" | "inner3" | "inner4" | "inner5" | "inner6" | undefined;
     })[][] | undefined;
     pcbStraightLine?: boolean | undefined;
-    pcbFan?: "columnToColumn" | "rowToColumn" | "columnToRow" | "rowToRow" | undefined;
+    pcbComb?: "columnToColumn" | "rowToColumn" | "columnToRow" | "rowToRow" | undefined;
     schDisplayLabel?: string | undefined;
     schStroke?: string | undefined;
 }, {
@@ -104350,7 +104350,7 @@ declare const traceProps: z.ZodUnion<[z.ZodObject<{
         } | undefined;
     })[][] | undefined;
     pcbStraightLine?: boolean | undefined;
-    pcbFan?: "columnToColumn" | "rowToColumn" | "columnToRow" | "rowToRow" | undefined;
+    pcbComb?: "columnToColumn" | "rowToColumn" | "columnToRow" | "rowToRow" | undefined;
     schDisplayLabel?: string | undefined;
     schStroke?: string | undefined;
 }>]>;
