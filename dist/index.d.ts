@@ -17870,6 +17870,13 @@ interface AutorouterConfig {
      * assembly drills through-holes only). Default ("any"): blind/buried vias allowed.
      */
     viaMode?: "through-hole" | "any";
+    /**
+     * When true, a post-routing pass pulls each route's first/last layer-transition via onto its
+     * terminal SMD pad (via-in-pad) wherever the barrel column and the replacement segment clear all
+     * foreign copper. The mesh never births a via in a pad, so transition vias otherwise land a hop
+     * into the trace. Requires filled/capped vias at fab. Default: off.
+     */
+    viaInPad?: boolean;
     availableJumperTypes?: Array<"1206x4" | "0603">;
     groupMode?: "sequential_trace" | "subcircuit" | /** @deprecated Use "sequential_trace" */ "sequential-trace";
     local?: boolean;
@@ -17922,6 +17929,12 @@ declare const autorouterConfig: z.ZodObject<{
      * assembly drills through-holes only). Default: blind/buried allowed.
      */
     viaMode: z.ZodOptional<z.ZodEnum<["through-hole", "any"]>>;
+    /**
+     * When true, a post-routing pass pulls each route's first/last layer-transition via onto its
+     * terminal SMD pad (via-in-pad) where the barrel column and replacement segment clear all foreign
+     * copper. Requires filled/capped vias at fab. Default: off.
+     */
+    viaInPad: z.ZodOptional<z.ZodBoolean>;
     availableJumperTypes: z.ZodOptional<z.ZodArray<z.ZodEnum<["1206x4", "0603"]>, "many">>;
     groupMode: z.ZodOptional<z.ZodEnum<["sequential_trace", "subcircuit", "sequential-trace"]>>;
     algorithmFn: z.ZodOptional<z.ZodType<(simpleRouteJson: any) => Promise<any>, z.ZodTypeDef, (simpleRouteJson: any) => Promise<any>>>;
@@ -17935,6 +17948,7 @@ declare const autorouterConfig: z.ZodObject<{
     cache?: PcbRouteCache | undefined;
     traceClearance?: number | undefined;
     viaMode?: "through-hole" | "any" | undefined;
+    viaInPad?: boolean | undefined;
     availableJumperTypes?: ("0603" | "1206x4")[] | undefined;
     groupMode?: "sequential_trace" | "subcircuit" | "sequential-trace" | undefined;
     algorithmFn?: ((simpleRouteJson: any) => Promise<any>) | undefined;
@@ -17948,6 +17962,7 @@ declare const autorouterConfig: z.ZodObject<{
     cache?: PcbRouteCache | undefined;
     traceClearance?: string | number | undefined;
     viaMode?: "through-hole" | "any" | undefined;
+    viaInPad?: boolean | undefined;
     availableJumperTypes?: ("0603" | "1206x4")[] | undefined;
     groupMode?: "sequential_trace" | "subcircuit" | "sequential-trace" | undefined;
     algorithmFn?: ((simpleRouteJson: any) => Promise<any>) | undefined;

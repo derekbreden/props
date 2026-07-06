@@ -16291,6 +16291,12 @@ var autorouterConfig = z37.object({
    * assembly drills through-holes only). Default: blind/buried allowed.
    */
   viaMode: z37.enum(["through-hole", "any"]).optional(),
+  /**
+   * When true, a post-routing pass pulls each route's first/last layer-transition via onto its
+   * terminal SMD pad (via-in-pad) where the barrel column and replacement segment clear all foreign
+   * copper. Requires filled/capped vias at fab. Default: off.
+   */
+  viaInPad: z37.boolean().optional(),
   availableJumperTypes: z37.array(z37.enum(["1206x4", "0603"])).optional(),
   groupMode: z37.enum(["sequential_trace", "subcircuit", "sequential-trace"]).optional(),
   algorithmFn: z37.custom(
@@ -17232,10 +17238,16 @@ var baseTraceProps = z64.object({
   thickness: distance18.optional(),
   width: distance18.optional().describe("Alias for trace thickness"),
   schematicRouteHints: z64.array(point).optional(),
-  pcbRouteHints: z64.array(route_hint_point2).optional(),
-  pcbPathRelativeTo: z64.string().optional(),
-  pcbPath: pcbPath.optional(),
-  pcbPaths: z64.array(pcbPath).optional(),
+  pcbRouteHints: z64.array(route_hint_point2).optional().describe(
+    'WARNING: IGNORED by the capacity autorouter (the default `groupMode: "subcircuit"`). It is honored ONLY by the opt-in `sequential-trace` router, because it stays a prop and never becomes a `pcb_trace_hint` element, so the capacity SimpleRouteJson builder never sees it \u2014 no error, no effect. Under the capacity router use a `<tracehint>` (a `pcb_trace_hint`, position-only \u2014 via/to_layer are dropped) to nudge, or `pcbPath`/`pcbComb`/`pcbStraightLine` for deterministic copper (`pcbPath` is the only one that can force a via + landing layer). See core/docs/PCB_ROUTE_HINTS.md.'
+  ),
+  pcbPathRelativeTo: z64.string().optional().describe(
+    "Port selector (e.g. '.U1 > .pin1') that `pcbPath` coordinates are anchored to; defaults to the first connected port. Anchoring to a component's port makes a manual path travel with that component when it moves."
+  ),
+  pcbPath: pcbPath.optional().describe(
+    "Explicit manual PCB route \u2014 waypoints, real vias via `{ via: true, fromLayer, toLayer }`, and per-segment layer. Laid in the manual-trace phase BEFORE the autorouter and excluded from it, so it is deterministic and identical in both router modes (the only hint-like tool that can force a via and a landing layer under the capacity router). Coordinates anchor to `pcbPathRelativeTo`. See core/docs/PCB_ROUTE_HINTS.md."
+  ),
+  pcbPaths: z64.array(pcbPath).optional().describe("Multiple independent manual `pcbPath` routes for one trace."),
   routingPhaseIndex: z64.number().nullable().optional(),
   pcbStraightLine: z64.boolean().optional().describe("Draw a straight pcb trace between the connected points"),
   pcbComb: z64.enum(["columnToColumn", "rowToColumn", "columnToRow", "rowToRow"]).optional().describe(
