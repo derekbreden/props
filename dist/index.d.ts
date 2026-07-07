@@ -17877,6 +17877,15 @@ interface AutorouterConfig {
      * into the trace. Requires filled/capped vias at fab. Default: off.
      */
     viaInPad?: boolean;
+    /**
+     * When false, the router skips the mesh-level via-ring keepout carve — the pass that forbids a
+     * via from being born within a via-radius ring of a foreign pad by shattering every pad-adjacent
+     * full-stack mesh node into one single-layer node per copper layer. That carve is correct but
+     * multiplies the mesh (and the solve cost) on dense boards; disabling it leaves via-ring-to-pad
+     * clearance to the post-route DRC instead of enforcing it as mesh topology. Default (unset): the
+     * carve runs.
+     */
+    viaRingKeepout?: boolean;
     availableJumperTypes?: Array<"1206x4" | "0603">;
     groupMode?: "sequential_trace" | "subcircuit" | /** @deprecated Use "sequential_trace" */ "sequential-trace";
     local?: boolean;
@@ -17935,6 +17944,13 @@ declare const autorouterConfig: z.ZodObject<{
      * copper. Requires filled/capped vias at fab. Default: off.
      */
     viaInPad: z.ZodOptional<z.ZodBoolean>;
+    /**
+     * When false, the router skips the mesh-level via-ring keepout carve (the pass that shatters every
+     * pad-adjacent full-stack mesh node into one single-layer node per copper layer so no via is born
+     * within a via-radius ring of a foreign pad). Correct but multiplies the mesh/solve cost on dense
+     * boards; disabling leaves via-ring-to-pad clearance to the post-route DRC. Default: carve runs.
+     */
+    viaRingKeepout: z.ZodOptional<z.ZodBoolean>;
     availableJumperTypes: z.ZodOptional<z.ZodArray<z.ZodEnum<["1206x4", "0603"]>, "many">>;
     groupMode: z.ZodOptional<z.ZodEnum<["sequential_trace", "subcircuit", "sequential-trace"]>>;
     algorithmFn: z.ZodOptional<z.ZodType<(simpleRouteJson: any) => Promise<any>, z.ZodTypeDef, (simpleRouteJson: any) => Promise<any>>>;
@@ -17949,6 +17965,7 @@ declare const autorouterConfig: z.ZodObject<{
     traceClearance?: number | undefined;
     viaMode?: "through-hole" | "any" | undefined;
     viaInPad?: boolean | undefined;
+    viaRingKeepout?: boolean | undefined;
     availableJumperTypes?: ("0603" | "1206x4")[] | undefined;
     groupMode?: "sequential_trace" | "subcircuit" | "sequential-trace" | undefined;
     algorithmFn?: ((simpleRouteJson: any) => Promise<any>) | undefined;
@@ -17963,6 +17980,7 @@ declare const autorouterConfig: z.ZodObject<{
     traceClearance?: string | number | undefined;
     viaMode?: "through-hole" | "any" | undefined;
     viaInPad?: boolean | undefined;
+    viaRingKeepout?: boolean | undefined;
     availableJumperTypes?: ("0603" | "1206x4")[] | undefined;
     groupMode?: "sequential_trace" | "subcircuit" | "sequential-trace" | undefined;
     algorithmFn?: ((simpleRouteJson: any) => Promise<any>) | undefined;

@@ -16297,6 +16297,13 @@ var autorouterConfig = z37.object({
    * copper. Requires filled/capped vias at fab. Default: off.
    */
   viaInPad: z37.boolean().optional(),
+  /**
+   * When false, the router skips the mesh-level via-ring keepout carve (the pass that shatters every
+   * pad-adjacent full-stack mesh node into one single-layer node per copper layer so no via is born
+   * within a via-radius ring of a foreign pad). Correct but multiplies the mesh/solve cost on dense
+   * boards; disabling leaves via-ring-to-pad clearance to the post-route DRC. Default: carve runs.
+   */
+  viaRingKeepout: z37.boolean().optional(),
   availableJumperTypes: z37.array(z37.enum(["1206x4", "0603"])).optional(),
   groupMode: z37.enum(["sequential_trace", "subcircuit", "sequential-trace"]).optional(),
   algorithmFn: z37.custom(

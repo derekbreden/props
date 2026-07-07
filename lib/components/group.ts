@@ -347,6 +347,15 @@ export interface AutorouterConfig {
    * into the trace. Requires filled/capped vias at fab. Default: off.
    */
   viaInPad?: boolean
+  /**
+   * When false, the router skips the mesh-level via-ring keepout carve — the pass that forbids a
+   * via from being born within a via-radius ring of a foreign pad by shattering every pad-adjacent
+   * full-stack mesh node into one single-layer node per copper layer. That carve is correct but
+   * multiplies the mesh (and the solve cost) on dense boards; disabling it leaves via-ring-to-pad
+   * clearance to the post-route DRC instead of enforcing it as mesh topology. Default (unset): the
+   * carve runs.
+   */
+  viaRingKeepout?: boolean
   availableJumperTypes?: Array<"1206x4" | "0603">
   groupMode?:
     | "sequential_trace"
@@ -428,6 +437,13 @@ export const autorouterConfig = z.object({
    * copper. Requires filled/capped vias at fab. Default: off.
    */
   viaInPad: z.boolean().optional(),
+  /**
+   * When false, the router skips the mesh-level via-ring keepout carve (the pass that shatters every
+   * pad-adjacent full-stack mesh node into one single-layer node per copper layer so no via is born
+   * within a via-radius ring of a foreign pad). Correct but multiplies the mesh/solve cost on dense
+   * boards; disabling leaves via-ring-to-pad clearance to the post-route DRC. Default: carve runs.
+   */
+  viaRingKeepout: z.boolean().optional(),
   availableJumperTypes: z.array(z.enum(["1206x4", "0603"])).optional(),
   groupMode: z
     .enum(["sequential_trace", "subcircuit", "sequential-trace"])
