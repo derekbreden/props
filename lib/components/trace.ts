@@ -56,7 +56,7 @@ const baseTraceProps = z.object({
     .string()
     .optional()
     .describe(
-      "Port selector (e.g. '.U1 > .pin1') that `pcbPath` coordinates are anchored to; defaults to the first connected port. Anchoring to a component's port makes a manual path travel with that component when it moves.",
+      "Port selector (e.g. '.U1 > .pin1') that `pcbPath` coordinates are anchored to; defaults to the first connected port. Anchoring to a component's port makes a manual path travel with that component when it moves. \"board\" anchors numeric points to the board itself — board coordinates, no component transform.",
     ),
   pcbPath: pcbPath
     .optional()

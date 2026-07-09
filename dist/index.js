@@ -17249,7 +17249,7 @@ var baseTraceProps = z64.object({
     'WARNING: IGNORED by the capacity autorouter (the default `groupMode: "subcircuit"`). It is honored ONLY by the opt-in `sequential-trace` router, because it stays a prop and never becomes a `pcb_trace_hint` element, so the capacity SimpleRouteJson builder never sees it \u2014 no error, no effect. Under the capacity router use a `<tracehint>` (a `pcb_trace_hint`, position-only \u2014 via/to_layer are dropped) to nudge, or `pcbPath`/`pcbComb`/`pcbStraightLine` for deterministic copper (`pcbPath` is the only one that can force a via + landing layer). See core/docs/PCB_ROUTE_HINTS.md.'
   ),
   pcbPathRelativeTo: z64.string().optional().describe(
-    "Port selector (e.g. '.U1 > .pin1') that `pcbPath` coordinates are anchored to; defaults to the first connected port. Anchoring to a component's port makes a manual path travel with that component when it moves."
+    "Port selector (e.g. '.U1 > .pin1') that `pcbPath` coordinates are anchored to; defaults to the first connected port. Anchoring to a component's port makes a manual path travel with that component when it moves. \"board\" anchors numeric points to the board itself \u2014 board coordinates, no component transform."
   ),
   pcbPath: pcbPath.optional().describe(
     "Explicit manual PCB route \u2014 waypoints, real vias via `{ via: true, fromLayer, toLayer }`, and per-segment layer. Laid in the manual-trace phase BEFORE the autorouter and excluded from it, so it is deterministic and identical in both router modes (the only hint-like tool that can force a via and a landing layer under the capacity router). Coordinates anchor to `pcbPathRelativeTo`. See core/docs/PCB_ROUTE_HINTS.md."
